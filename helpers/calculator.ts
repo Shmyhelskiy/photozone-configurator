@@ -1,13 +1,15 @@
-export type FrameType = 'oval' | 'rect' | 'square';
+export type FrameType = 'oval' | 'rect';
 export type PhotoZoneSize = '2m' | '2.5m' | '3m';
 
 export interface ConfigState {
   frame: FrameType;
   size: PhotoZoneSize;
   balloons: boolean;
-  balloonColor: string;
+  balloonDescription: string;
+  balloonCount: number;
   flowers: boolean;
-  flowerColor: string;
+  flowerDescription: string;
+  flowerCount: number;
   neonText: string;
 }
 
@@ -15,24 +17,31 @@ export const PRICES = {
   frame: {
     oval: 1500,
     rect: 1200,
-    square: 1300,
   },
   sizeMultiplier: {
     '2m': 1,
     '2.5m': 1.2,
     '3m': 1.5,
   },
-  balloons: 800,
-  flowers: 1200,
+  balloonUnitPrice: 50,
+  flowerUnitPrice: 50,
   neonTextPrice: 500,
 };
 
 export const calculateTotal = (state: ConfigState): number => {
   let total = PRICES.frame[state.frame] * PRICES.sizeMultiplier[state.size];
   
-  if (state.balloons) total += PRICES.balloons;
-  if (state.flowers) total += PRICES.flowers;
-  if (state.neonText.trim()) total += PRICES.neonTextPrice;
+  if (state.balloons) {
+    total += state.balloonCount * PRICES.balloonUnitPrice;
+  }
+  
+  if (state.flowers) {
+    total += state.flowerCount * PRICES.flowerUnitPrice;
+  }
+  
+  if (state.neonText.trim()) {
+    total += PRICES.neonTextPrice;
+  }
   
   return Math.round(total);
 };
